@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Join ColorStack @ Colgate</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #00C853;
+      --green-dim: #00a846;
+      --green-glow: rgba(0, 200, 83, 0.15);
+      --black: #0a0a0a;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: #222222;
+      --text: #f0f0f0;
+      --text-muted: #888888;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo span { color: var(--green); }
+
+    nav a.back {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    nav a.back:hover { color: var(--text); }
+
+    /* MAIN */
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 64px 24px 96px;
+    }
+
+    .form-header {
+      margin-bottom: 48px;
+    }
+
+    .form-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green-glow);
+      border: 1px solid rgba(0,200,83,0.3);
+      color: var(--green);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+
+    .form-header h1 {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .form-header h1 span { color: var(--green); }
+
+    .form-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* FORM */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px;
+    }
+
+    .field {
+      margin-bottom: 28px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+      letter-spacing: 0.01em;
+    }
+
+    label .required { color: var(--green); margin-left: 2px; }
+
+    input[type="text"],
+    input[type="email"],
+    select {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      padding: 12px 16px;
+      outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    select:focus {
+      border-color: var(--green);
+    }
+
+    input::placeholder { color: var(--text-muted); }
+
+    select option { background: var(--surface-2); }
+
+    /* CHECKBOX GROUP */
+    .checkbox-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+      user-select: none;
+    }
+
+    .checkbox-item:hover { border-color: #333; }
+
+    .checkbox-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--green);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checkbox-item span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .checkbox-item:has(input:checked) {
+      border-color: rgba(0,200,83,0.4);
+      background: var(--green-glow);
+    }
+
+    .checkbox-item:has(input:checked) span {
+      color: var(--text);
+    }
+
+    /* RADIO GROUP */
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .radio-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+      user-select: none;
+    }
+
+    .radio-item:hover { border-color: #333; }
+
+    .radio-item input[type="radio"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--green);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .radio-item span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .radio-item:has(input:checked) {
+      border-color: rgba(0,200,83,0.4);
+      background: var(--green-glow);
+    }
+
+    .radio-item:has(input:checked) span {
+      color: var(--text);
+    }
+
+    /* DIVIDER */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 32px 0;
+    }
+
+    /* SUBMIT */
+    .btn-submit {
+      width: 100%;
+      background: var(--green);
+      color: var(--black);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      margin-top: 8px;
+    }
+
+    .btn-submit:hover { background: var(--green-dim); transform: translateY(-1px); }
+    .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .form-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 16px;
+    }
+
+    /* SUCCESS */
+    .success-screen {
+      display: none;
+      text-align: center;
+      padding: 64px 32px;
+    }
+
+    .success-icon {
+      width: 64px; height: 64px;
+      background: var(--green-glow);
+      border: 1px solid rgba(0,200,83,0.4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin: 0 auto 24px;
+    }
+
+    .success-screen h2 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .success-screen p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      max-width: 380px;
+      margin: 0 auto 32px;
+    }
+
+    .btn-back {
+      display: inline-block;
+      background: transparent;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 11px 28px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      transition: border-color 0.2s;
+    }
+
+    .btn-back:hover { border-color: #444; }
+
+    @media (max-width: 600px) {
+      nav { padding: 16px 24px; }
+      .form-card { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="colorstack_landing.html" class="nav-logo">Color<span>Stack</span> @ Colgate</a>
+    <a href="colorstack_landing.html" class="back">← Back</a>
+  </nav>
+
+  <div class="container">
+
+    <div class="form-header">
+      <div class="form-tag">Fall 2026 Launch</div>
+      <h1>Express your <span>interest.</span></h1>
+      <p>Fill in your details below. We will reach out when the chapter officially launches this fall.</p>
+    </div>
+
+    <div class="form-card">
+
+      <!-- FORM -->
+      <form id="interestForm">
+
+        <div class="field">
+          <label>Full Name <span class="required">*</span></label>
+          <input type="text" id="name" placeholder="Your full name" required />
+        </div>
+
+        <div class="field">
+          <label>Email Address <span class="required">*</span></label>
+          <input type="email" id="email" placeholder="you@colgate.edu" required />
+        </div>
+
+        <div class="field">
+          <label>Major <span class="required">*</span></label>
+          <select id="major" required>
+            <option value="" disabled selected>Select your major</option>
+            <option>Computer Science</option>
+            <option>Computer Science + Math</option>
+            <option>Computer Science + Physics</option>
+            <option>Mathematics</option>
+            <option>Physics</option>
+            <option>Economics</option>
+            <option>Data Science</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Graduation Year <span class="required">*</span></label>
+          <select id="graduation_year" required>
+            <option value="" disabled selected>Select your year</option>
+            <option>2026</option>
+            <option>2027</option>
+            <option>2028</option>
+            <option>2029</option>
+            <option>2030</option>
+          </select>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="field">
+          <span class="checkbox-label">What are you looking for? <span class="required">*</span></span>
+          <div class="checkbox-group">
+            <label class="checkbox-item">
+              <input type="checkbox" name="goals" value="Internship prep" />
+              <span>Internship prep and recruiting support</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="goals" value="Mentorship" />
+              <span>Mentorship from upperclassmen and alumni</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="goals" value="Technical growth" />
+              <span>Technical growth and study groups</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="goals" value="Community" />
+              <span>Community and belonging in CS</span>
+            </label>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="field">
+          <span class="checkbox-label">Best time for meetings? <span class="required">*</span></span>
+          <div class="radio-group">
+            <label class="radio-item">
+              <input type="radio" name="meeting_time" value="Weekday evenings" required />
+              <span>Weekday evenings</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="meeting_time" value="Weekend afternoons" />
+              <span>Weekend afternoons</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="meeting_time" value="Weekend evenings" />
+              <span>Weekend evenings</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">Submit Interest</button>
+        <p class="form-note">Your information is only used to organize the chapter launch.</p>
+
+      </form>
+
+      <!-- SUCCESS -->
+      <div class="success-screen" id="successScreen">
+        <div class="success-icon">✓</div>
+        <h2>You are on the list.</h2>
+        <p>Thanks for expressing your interest. We will reach out before the chapter officially launches this fall.</p>
+        <a href="colorstack_landing.html" class="btn-back">Back to home</a>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('interestForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+
+      const goals = Array.from(document.querySelectorAll('input[name="goals"]:checked'))
+        .map(cb => cb.value);
+
+      const meeting_time = document.querySelector('input[name="meeting_time"]:checked')?.value;
+
+      const payload = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        major: document.getElementById('major').value,
+        graduation_year: parseInt(document.getElementById('graduation_year').value),
+        goals: goals.join(', '),
+        meeting_time: meeting_time,
+        internship_status: 'Seeking'
+      };
+
+      try {
+        const res = await fetch('https://colorstack-member-api-1.onrender.com/users', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (res.ok) {
+          document.getElementById('interestForm').style.display = 'none';
+          document.getElementById('successScreen').style.display = 'block';
+        } else {
+          btn.disabled = false;
+          btn.textContent = 'Submit Interest';
+          alert('Something went wrong. Please try again.');
+        }
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'Submit Interest';
+        alert('Could not connect. Please try again.');
+      }
+    });
+  </script>
+
+</body>
+</html>
