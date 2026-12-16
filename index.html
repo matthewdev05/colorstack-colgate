@@ -1,537 +1,567 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>ColorStack @ Colgate University</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ColorStack at Colgate University</title>
+  <meta name="description" content="ColorStack at Colgate: a tech community open to all Colgate students, whatever their major or experience.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --green: #00C853;
-      --green-dim: #00a846;
-      --green-glow: rgba(0, 200, 83, 0.15);
-      --black: #0a0a0a;
-      --surface: #111111;
-      --surface-2: #181818;
-      --border: #222222;
-      --text: #f0f0f0;
-      --text-muted: #888888;
-      --font-display: 'Space Grotesk', sans-serif;
-      --font-body: 'Inter', sans-serif;
+      --maroon: #821019;
+      --maroon-dark: #411217;
+      --maroon-deep: #6b0d15;
+      --highlight: #c4001f;
+      --pink-soft: #f3c9cd;
+      --bg-alt: #f5f2f0;
+      --border: #e4dfdc;
+      --text: #1a1a1a;
+      --text-body: #4a4a4a;
+      --text-muted: #5c5c5c;
+      --serif: 'Source Serif 4', Georgia, serif;
+      --sans: 'Inter', sans-serif;
     }
 
     html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); color: var(--text); background: #fff; font-size: 16px; line-height: 1.6; }
+    h1, h2, h3 { font-family: var(--serif); letter-spacing: -0.01em; }
+    a { color: var(--maroon); }
+    a:hover { color: var(--maroon-dark); }
 
-    body {
-      background: var(--black);
-      color: var(--text);
-      font-family: var(--font-body);
-      font-size: 16px;
-      line-height: 1.6;
-      overflow-x: hidden;
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    section { padding: 88px 5%; }
+    .alt { background: var(--bg-alt); }
+
+    .topbar { background: var(--maroon-dark); color: #f3e6e7; font-size: 13px; padding: 8px 5%;
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+    .topbar a { color: #f3e6e7; }
+    nav { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
+      padding: 20px 5%; border-bottom: 1px solid var(--border); background: #fff; position: sticky; top: 0; z-index: 10; }
+    .logo { text-decoration: none; line-height: 1.15; display: flex; flex-direction: column; }
+    .logo-main { font-family: var(--serif); font-weight: 700; font-size: 24px; color: var(--maroon); }
+    .logo-sub { font-size: 12px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.08em; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; font-size: 15px; font-weight: 500; }
+    .nav-links a { color: #333; text-decoration: none; }
+    .nav-links a:hover { color: var(--maroon); }
+
+    .btn { display: inline-block; padding: 13px 26px; border-radius: 4px; font-weight: 600; text-decoration: none; }
+    .btn-maroon { background: var(--maroon); color: #fff !important; }
+    .btn-maroon:hover { background: var(--maroon-deep); }
+    .btn-white { background: #fff; color: var(--maroon); }
+    .btn-white:hover { background: #f6e7e9; color: var(--maroon-dark); }
+    .btn-outline { border: 1px solid #e8b9be; color: #fff; }
+    .btn-outline:hover { background: rgba(255,255,255,0.08); color: #fff; }
+
+    .hero { background: var(--maroon); color: #fff; padding: 104px 5% 96px; }
+    .hero .wrap { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+    .hero h1 { font-size: clamp(40px, 6vw, 72px); line-height: 1.05; font-weight: 600; max-width: 860px; }
+    .hero p { font-size: 19px; max-width: 640px; color: #f6e9ea; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+
+    .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: var(--highlight); }
+    .hero .eyebrow, .join .eyebrow { color: var(--pink-soft); }
+    .section-head { display: flex; flex-direction: column; gap: 12px; max-width: 640px; margin-bottom: 36px; }
+    .section-head h2 { font-size: 42px; line-height: 1.1; }
+    .section-head p { color: var(--text-body); }
+
+    .stats { border-bottom: 1px solid var(--border); padding: 40px 5%; }
+    .grid { display: grid; gap: 20px; }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .stat-num { font-family: var(--serif); font-size: 40px; font-weight: 700; color: var(--maroon); line-height: 1.1; }
+    .stat-label { color: var(--text-muted); font-size: 14px; }
+
+    .card { background: #fff; border: 1px solid var(--border); padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+    .card-top { border-top: 4px solid var(--maroon); }
+    .card h3 { font-size: 22px; }
+    .card p { color: var(--text-body); font-size: 15px; }
+
+    .event { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; background: #fff;
+      border: 1px solid var(--border); padding: 20px 24px; margin-bottom: 16px; }
+    .date { width: 76px; text-align: center; background: var(--maroon); color: #fff; padding: 10px 0; }
+    .date-month { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; }
+    .date-day { font-family: var(--serif); font-size: 22px; font-weight: 700; line-height: 1.1; }
+    .event-info { flex: 1 1 280px; display: flex; flex-direction: column; gap: 4px; }
+    .event-info h3 { font-size: 20px; }
+    .event-meta { color: var(--text-muted); font-size: 14px; }
+    .tag { background: #f6e7e9; color: var(--maroon-deep); font-size: 13px; font-weight: 500; padding: 4px 12px; border-radius: 100px; }
+
+    /* Team */
+    .team-grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+    .member { background: #fff; border: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden; }
+    .member:hover { border-color: var(--maroon); }
+    .m-photo { aspect-ratio: 1 / 1; height: auto; overflow: hidden; width: 100%; object-fit: cover; object-position: center top; display: block; background: #f4f4f4; }
+    .m-initials { aspect-ratio: 1 / 1; width: 100%; display: flex; align-items: center; justify-content: center;
+      background: var(--maroon); color: #f6e9ea; font-family: var(--serif); font-size: 56px; font-weight: 700; }
+    .m-body { padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .m-name { font-family: var(--serif); font-size: 21px; font-weight: 700; line-height: 1.2; }
+    .m-name span { font-family: var(--sans); font-size: 18px; }
+    .m-role { color: var(--maroon); font-size: 14px; font-weight: 600; }
+    .m-meta { color: var(--text-muted); font-size: 14px; line-height: 1.5; }
+    .m-fact { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--text-body); font-size: 15px; font-style: italic; }
+    .m-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .m-chips span { background: #f6e7e9; color: var(--maroon-deep); font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 100px; white-space: nowrap; }
+    .member.open { border-style: dashed; }
+    .member.open .m-initials { background: #f6e7e9; color: var(--maroon-deep); }
+    .team-cta { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+
+    a.card { text-decoration: none; color: var(--text); }
+    a.card:hover { border-color: var(--maroon); }
+    .resource-title { font-family: var(--serif); font-size: 20px; font-weight: 600; }
+    .open { color: var(--maroon); font-size: 14px; font-weight: 600; margin-top: 4px; }
+
+    .join { background: var(--maroon-dark); color: #fff; }
+    .step { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #7a3a41; padding-top: 20px; }
+    .step-num { font-family: var(--serif); font-size: 32px; font-weight: 700; color: var(--pink-soft); }
+    .step h3 { font-size: 20px; }
+    .step p { color: #ead4d6; font-size: 15px; }
+    .step a { color: #fff; font-size: 14px; font-weight: 600; }
+
+    footer { background: #000; color: #bdbdbd; padding: 40px 5%; font-size: 14px; display: flex; flex-direction: column; gap: 16px; }
+    .footer-row { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    footer a { color: #e0e0e0; }
+    footer a:hover { color: #fff; }
+    .disclaimer { color: #9a9a9a; font-size: 13px; }
+
+
+
+    /* Connect */
+    .social { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+    .social a { display: flex; flex-direction: column; gap: 10px; padding: 28px; background: #fff; border: 1px solid var(--border);
+      text-decoration: none; color: var(--text); transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+    .social a:hover { border-color: var(--maroon); transform: translateY(-4px); box-shadow: 0 12px 26px rgba(65,18,23,0.10); }
+    .s-icon { width: 48px; height: 48px; border-radius: 12px; background: #f6e7e9; display: flex; align-items: center; justify-content: center; }
+    .s-name { font-family: var(--serif); font-size: 22px; font-weight: 700; }
+    .s-handle { color: var(--maroon); font-weight: 600; font-size: 15px; }
+    .s-desc { color: var(--text-body); font-size: 15px; }
+    .note-small { color: #ead4d6; font-size: 14px; margin-top: 28px; max-width: 720px; }
+
+
+    .sound-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; align-self: flex-start; min-height: 44px; padding: 8px 16px;
+      border: 1px solid var(--border); background: #fff; color: var(--maroon-deep); font: 600 14px var(--sans); border-radius: 100px; cursor: pointer; }
+    .sound-btn:hover { border-color: var(--maroon); }
+    .sound-btn:focus-visible { outline: 2px solid var(--maroon); outline-offset: 2px; }
+    .sound-btn[aria-pressed="true"] { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+
+
+    /* National video */
+    .video-card { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0; background: var(--maroon-dark);
+      color: #fff; text-decoration: none; overflow: hidden; border-radius: 4px; }
+    .video-card:hover .play { transform: scale(1.08); }
+    .v-thumb { position: relative; min-height: 260px; background: radial-gradient(circle at 30% 30%, #a3162b, #5a1018 70%); display: flex; align-items: center; justify-content: center; }
+    .v-thumb::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 28px); }
+    .play { position: relative; z-index: 1; width: 84px; height: 84px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; transition: transform .25s ease; }
+    .v-body { padding: 36px; display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+    .v-body h3 { font-size: 28px; line-height: 1.15; }
+    .v-body p { color: #ead4d6; font-size: 15px; }
+    .v-link { color: #fff; font-weight: 600; font-size: 15px; }
+
+    /* Skip link */
+    .skip { position: absolute; left: -999px; top: 8px; background: #fff; padding: 8px 14px; z-index: 50; }
+    .skip:focus { left: 8px; }
+
+    /* Photo marquee */
+    .marquee { background: var(--maroon-dark); padding: 28px 0; overflow: hidden; }
+    .marquee-track { display: flex; gap: 20px; width: max-content; animation: run 42s linear infinite; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    .marquee img { width: 168px; height: 168px; flex: none; object-fit: cover; object-position: center top; border-radius: 12px;
+      border: 3px solid rgba(255,255,255,0.12); animation: float 6s ease-in-out infinite; }
+    .marquee img:nth-child(even) { animation-delay: -3s; }
+    @keyframes run { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+    /* Reveal + typing */
+    .member { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, opacity .6s ease; }
+    .member:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(65,18,23,0.12); }
+    .member .m-photo { transition: transform .5s ease; }
+    .member:hover .m-photo { transform: scale(1.04); }
+    .js .member.pre { opacity: 0; transform: translateY(24px); }
+    .m-fact { min-height: 3.2em; }
+    .caret { display: inline-block; width: 2px; height: 1em; background: var(--maroon); margin-left: 2px; vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .member.pre { opacity: 1; transform: none; }
     }
 
-    /* NAV */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px 48px;
-      background: rgba(10,10,10,0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-logo {
-      font-family: var(--font-display);
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: -0.02em;
-    }
-
-    .nav-logo span { color: var(--green); }
-
-    nav a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.875rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    nav a:hover { color: var(--text); }
-
-    .nav-links { display: flex; gap: 32px; align-items: center; }
-
-    .nav-cta {
-      background: var(--green) !important;
-      color: var(--black) !important;
-      padding: 8px 20px;
-      border-radius: 6px;
-      font-weight: 600 !important;
-    }
-
-    .nav-cta:hover { background: var(--green-dim) !important; }
-
-    /* HERO */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 120px 24px 80px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -200px; left: 50%;
-      transform: translateX(-50%);
-      width: 600px; height: 600px;
-      background: radial-gradient(circle, rgba(0,200,83,0.12) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--green-glow);
-      border: 1px solid rgba(0,200,83,0.3);
-      color: var(--green);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 6px 16px;
-      border-radius: 100px;
-      margin-bottom: 32px;
-    }
-
-    .hero-tag::before {
-      content: '';
-      width: 6px; height: 6px;
-      background: var(--green);
-      border-radius: 50%;
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(0.8); }
-    }
-
-    .hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.8rem, 7vw, 5.5rem);
-      font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      margin-bottom: 24px;
-      max-width: 800px;
-    }
-
-    .hero h1 span { color: var(--green); }
-
-    .hero p {
-      font-size: 1.125rem;
-      color: var(--text-muted);
-      max-width: 520px;
-      margin-bottom: 48px;
-      line-height: 1.7;
-    }
-
-    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
-
-    .btn-primary {
-      background: var(--green);
-      color: var(--black);
-      font-family: var(--font-body);
-      font-weight: 700;
-      font-size: 0.95rem;
-      padding: 14px 32px;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background 0.2s, transform 0.15s;
-      display: inline-block;
-    }
-
-    .btn-primary:hover { background: var(--green-dim); transform: translateY(-1px); }
-
-    .btn-secondary {
-      background: transparent;
-      color: var(--text);
-      font-family: var(--font-body);
-      font-weight: 500;
-      font-size: 0.95rem;
-      padding: 14px 32px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      cursor: pointer;
-      text-decoration: none;
-      transition: border-color 0.2s, transform 0.15s;
-      display: inline-block;
-    }
-
-    .btn-secondary:hover { border-color: #444; transform: translateY(-1px); }
-
-    /* STATS */
-    .stats {
-      display: flex;
-      justify-content: center;
-      gap: 64px;
-      flex-wrap: wrap;
-      padding: 64px 48px;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
-    }
-
-    .stat-item { text-align: center; }
-
-    .stat-number {
-      font-family: var(--font-display);
-      font-size: 2.5rem;
-      font-weight: 700;
-      color: var(--green);
-      letter-spacing: -0.03em;
-      display: block;
-    }
-
-    .stat-label {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      font-weight: 500;
-      margin-top: 4px;
-    }
-
-    /* ABOUT */
-    .section {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 96px 48px;
-    }
-
-    .section-label {
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--green);
-      margin-bottom: 16px;
-    }
-
-    .section h2 {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      margin-bottom: 20px;
-    }
-
-    .section-body {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      max-width: 600px;
-      line-height: 1.75;
-    }
-
-    /* PILLARS */
-    .pillars {
-      background: var(--surface);
-      padding: 96px 0;
-    }
-
-    .pillars-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 48px;
-    }
-
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-      margin-top: 56px;
-    }
-
-    .pillar-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 36px;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-
-    .pillar-card:hover {
-      border-color: rgba(0,200,83,0.4);
-      transform: translateY(-3px);
-    }
-
-    .pillar-icon {
-      width: 44px; height: 44px;
-      background: var(--green-glow);
-      border: 1px solid rgba(0,200,83,0.3);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      margin-bottom: 20px;
-    }
-
-    .pillar-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      font-weight: 600;
-      margin-bottom: 10px;
-      letter-spacing: -0.01em;
-    }
-
-    .pillar-card p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.65;
-    }
-
-    /* WHO SECTION */
-    .who-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: center;
-      margin-top: 0;
-    }
-
-    .who-list {
-      list-style: none;
-      margin-top: 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .who-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-
-    .who-list li::before {
-      content: '→';
-      color: var(--green);
-      font-weight: 700;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    .who-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 40px;
-    }
-
-    .who-card-tag {
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--green);
-      margin-bottom: 16px;
-    }
-
-    .who-card p {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      line-height: 1.75;
-    }
-
-    /* CTA */
-    .cta-section {
-      text-align: center;
-      padding: 96px 48px;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .cta-section::before {
-      content: '';
-      position: absolute;
-      bottom: -100px; left: 50%;
-      transform: translateX(-50%);
-      width: 500px; height: 300px;
-      background: radial-gradient(ellipse, rgba(0,200,83,0.1) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .cta-section h2 {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 16px;
-    }
-
-    .cta-section h2 span { color: var(--green); }
-
-    .cta-section p {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      max-width: 480px;
-      margin: 0 auto 40px;
-      line-height: 1.7;
-    }
-
-    /* FOOTER */
-    footer {
-      padding: 32px 48px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    footer p {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    footer span { color: var(--green); }
-
-    @media (max-width: 768px) {
-      nav { padding: 16px 24px; }
+    @media (max-width: 700px) {
+      nav { position: static; }
       .nav-links { gap: 16px; }
-      .stats { gap: 32px; padding: 48px 24px; }
-      .section { padding: 64px 24px; }
-      .pillars-inner { padding: 0 24px; }
-      .who-grid { grid-template-columns: 1fr; gap: 32px; }
-      .cta-section { padding: 64px 24px; }
-      footer { padding: 24px; }
+      section, .hero { padding-top: 64px; padding-bottom: 64px; }
+      .section-head h2 { font-size: 32px; }
     }
   </style>
 </head>
 <body>
+  <a class="skip" href="#team">Skip to content</a>
 
-  <!-- NAV -->
+  <div class="topbar">
+    <div>A student organization at Colgate University · Hamilton, NY</div>
+    <a href="https://www.colorstack.org">Part of ColorStack national</a>
+  </div>
+
   <nav>
-    <div class="nav-logo">Color<span>Stack</span> @ Colgate</div>
+    <a href="#top" class="logo" id="top">
+      <span class="logo-main">ColorStack</span>
+      <span class="logo-sub">AT COLGATE UNIVERSITY</span>
+    </a>
     <div class="nav-links">
       <a href="#about">About</a>
-      <a href="#pillars">What We Do</a>
-      <a href="#join">Join</a>
-      <a href="#join" class="nav-cta">Express Interest</a>
+      <a href="#events">Events</a>
+      <a href="#team">Team</a>
+      <a href="#connect">Connect</a>
+      <a href="#join" class="btn btn-maroon">Join us</a>
     </div>
   </nav>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-tag">Coming Fall 2026 · Colgate University</div>
-    <h1>Where <span>Black & Latinx</span> CS students belong.</h1>
-    <p>ColorStack at Colgate is a community for underrepresented CS students to grow together — through mentorship, career prep, and people who get it.</p>
-    <div class="hero-actions">
-      <a href="#join" class="btn-primary">Express Interest</a>
-      <a href="#about" class="btn-secondary">Learn More</a>
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">NOW ACTIVE · EST. 2026</div>
+      <h1>A tech community for all of Colgate.</h1>
+      <p>Whatever your major or experience level, if you’re curious about technology, building things, or growing a community, there’s a place for you here. As part of ColorStack, we champion Black, Latinx &amp; Indigenous students in tech, and everyone is welcome.</p>
+      <div class="hero-buttons">
+        <a href="https://forms.gle/cZaY6khVXFp7rGzS7" class="btn btn-white">Sign up: interest form</a>
+        <a href="#team" class="btn btn-outline">Meet the team</a>
+      </div>
     </div>
-  </section>
+  </header>
 
-  <!-- STATS -->
+  <div class="marquee" aria-label="Photos of the e-board">
+    <div class="marquee-track"><img src="team/tobi.jpg" alt="" width="168" height="168" decoding="async"><img src="team/matthew.jpg" alt="" width="168" height="168" decoding="async"><img src="team/kelvin.jpg" alt="" width="168" height="168" decoding="async"><img src="team/michael.jpg" alt="" width="168" height="168" decoding="async"><img src="team/rachel.jpg" alt="" width="168" height="168" decoding="async"><img src="team/olabode.jpg" alt="" width="168" height="168" decoding="async"><img src="team/rayane.jpg" alt="" width="168" height="168" decoding="async"><img src="team/tobi.jpg" alt="" width="168" height="168" decoding="async"><img src="team/matthew.jpg" alt="" width="168" height="168" decoding="async"><img src="team/kelvin.jpg" alt="" width="168" height="168" decoding="async"><img src="team/michael.jpg" alt="" width="168" height="168" decoding="async"><img src="team/rachel.jpg" alt="" width="168" height="168" decoding="async"><img src="team/olabode.jpg" alt="" width="168" height="168" decoding="async"><img src="team/rayane.jpg" alt="" width="168" height="168" decoding="async"></div>
+  </div>
+
   <div class="stats">
-    <div class="stat-item">
-      <span class="stat-number">10,000+</span>
-      <div class="stat-label">ColorStack members nationally</div>
-    </div>
-    <div class="stat-item">
-      <span class="stat-number">80+</span>
-      <div class="stat-label">University chapters</div>
-    </div>
-    <div class="stat-item">
-      <span class="stat-number">Fall 2026</span>
-      <div class="stat-label">Colgate chapter launches</div>
-    </div>
-    <div class="stat-item">
-      <span class="stat-number">$150k+</span>
-      <div class="stat-label">Avg. salary of ColorStack alumni</div>
+    <div class="wrap grid grid-3">
+      <div><div class="stat-num">30+</div><div class="stat-label">Students in our community</div></div>
+      <div><div class="stat-num">8</div><div class="stat-label">E-board members</div></div>
+      <div><div class="stat-num">2026</div><div class="stat-label">Founded at Colgate</div></div>
     </div>
   </div>
 
-  <!-- ABOUT -->
-  <section class="section" id="about">
-    <div class="who-grid">
-      <div>
-        <div class="section-label">About ColorStack</div>
-        <h2>Built for students who are building the future.</h2>
-        <ul class="who-list">
-          <li>A national community of 10,000+ Black and Latinx CS students</li>
-          <li>Members who land internships at Google, Meta, Citadel, and beyond</li>
-          <li>A network that stays with you far beyond graduation</li>
-          <li>Founded at Colgate by students, for students</li>
-        </ul>
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">WHAT WE DO</div>
+        <h2>Three things we focus on</h2>
       </div>
-      <div class="who-card">
-        <div class="who-card-tag">Why it matters</div>
-        <p>Black and Latinx students are significantly underrepresented in CS. ColorStack exists to close that gap. Not just in enrollment, but in career outcomes, pay, and representation at every level of the industry.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- PILLARS -->
-  <section class="pillars" id="pillars">
-    <div class="pillars-inner">
-      <div class="section-label">What We Do</div>
-      <h2 style="font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15;">Three things we focus on.</h2>
-      <div class="pillars-grid">
-        <div class="pillar-card">
-          <div class="pillar-icon">💼</div>
-          <h3>Career Preparation</h3>
-          <p>Resume reviews, mock interviews, recruiting timelines, and everything you need to land a summer internship at a top company.</p>
+      <div class="grid grid-3">
+        <div class="card card-top">
+          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#821019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg>
+          <h3>Career preparation</h3>
+          <p>Resume reviews, mock interviews, and recruiting timelines so you know when internship applications open.</p>
         </div>
-        <div class="pillar-card">
-          <div class="pillar-icon">🤝</div>
+        <div class="card card-top">
+          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#821019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5a5 5 0 0 1 4.5 5"/></svg>
           <h3>Community</h3>
-          <p>A space where you do not have to explain yourself. People who share your background and understand your experience in CS.</p>
+          <p>A welcoming space to meet people who share your curiosity about tech, whatever your background, major, or experience.</p>
         </div>
-        <div class="pillar-card">
-          <div class="pillar-icon">📚</div>
-          <h3>Technical Growth</h3>
-          <p>Study groups, LeetCode sessions, project building, and workshops to make you a stronger engineer every semester.</p>
+        <div class="card card-top">
+          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#821019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/><path d="M14 4l-4 16"/></svg>
+          <h3>Technical growth</h3>
+          <p>Weekly LeetCode sessions, study groups, and project building to make you a stronger engineer every semester.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="cta-section" id="join">
-    <h2>Be part of it <span>from day one.</span></h2>
-    <p>We are launching Fall 2026. Express your interest now and be the first to know when we are official.</p>
-    <a href="interest.html" class="btn-primary">Express Interest →</a>
+  <section id="national">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">PART OF SOMETHING BIGGER</div>
+        <h2>The national ColorStack community</h2>
+        <p>Our chapter connects Colgate students to ColorStack’s national network of students, alumni and partner companies.</p>
+      </div>
+      <div id="summit-video" style="max-width:540px;margin:0 auto">
+        <button id="play-summit" type="button" class="video-card" style="width:100%;border:0;cursor:pointer;text-align:left;font:inherit;padding:0">
+          <div class="v-thumb"><div class="play"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#821019"/></svg></div></div>
+          <div class="v-body">
+            <div class="eyebrow" style="color:var(--pink-soft)">VIDEO · COLORSTACK NATIONAL</div>
+            <h3>Recap: ColorStack’s recent summit</h3>
+            <span class="v-link">Click to play</span>
+          </div>
+        </button>
+      </div>
+    </div>
   </section>
 
-  <!-- FOOTER -->
+  <section id="events" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">UPCOMING EVENTS</div>
+        <h2>Come to a meeting</h2>
+      </div>
+      <div class="event">
+        <div class="date"><div class="date-month">SPRING</div><div class="date-day">TBA</div></div>
+        <div class="event-info"><h3>LeetCode night: hashing problems</h3><div class="event-meta">Time and room coming soon</div></div>
+        <span class="tag">Technical</span>
+      </div>
+      <div class="event">
+        <div class="date"><div class="date-month">SPRING</div><div class="date-day">TBA</div></div>
+        <div class="event-info"><h3>Resume review with upperclassmen</h3><div class="event-meta">Time and room coming soon</div></div>
+        <span class="tag">Career</span>
+      </div>
+      <div class="event">
+        <div class="date"><div class="date-month">SPRING</div><div class="date-day">TBA</div></div>
+        <div class="event-info"><h3>Internship recruiting timeline 101</h3><div class="event-meta">Time and room coming soon</div></div>
+        <span class="tag">Career</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">LEADERSHIP · 2026–2027</div>
+        <h2>Meet the e-board</h2>
+        <p>The students building ColorStack at Colgate, from Accra to Seattle.</p>
+        <button type="button" class="sound-btn" id="soundBtn" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><span>Typing sounds: off</span></button>
+      </div>
+      <div class="team-grid">
+
+        <article class="member">
+          <img class="m-photo" loading="lazy" decoding="async" width="640" height="640" src="team/tobi.jpg" alt="Tobiloba Onabanjo">
+          <div class="m-body">
+            <div class="m-name">Tobiloba Onabanjo</div>
+            <div class="m-role">Founder &amp; President</div>
+            <div class="m-meta">Computer Science<br>Chicago, IL</div>
+            <div class="m-fact">“I can spin a basketball on all 5 fingers. I love biking.”</div>
+            <div class="m-chips"><span>Python</span><span>Cold brew + a sandwich</span></div>
+          </div>
+        </article>
+
+        <article class="member">
+          <img class="m-photo" loading="lazy" decoding="async" width="640" height="640" src="team/matthew.jpg" alt="Matthew Fiakpornu">
+          <div class="m-body">
+            <div class="m-name">Matthew Fiakpornu</div>
+            <div class="m-role">Co-founder &amp; Vice President</div>
+            <div class="m-meta">Computer Science and Physics<br>Accra, Ghana</div>
+            <div class="m-fact">“Before CS, I wanted to go pro in soccer.”</div>
+            <div class="m-chips"><span>Embedded C</span><span>Matcha</span></div>
+          </div>
+        </article>
+
+        <article class="member">
+          <img class="m-photo" loading="lazy" decoding="async" width="640" height="640" src="team/kelvin.jpg" alt="Kelvin Kemboi">
+          <div class="m-body">
+            <div class="m-name">Kelvin Kemboi</div>
+            <div class="m-role">Tech Lead</div>
+            <div class="m-meta">Computer Science, Applied Mathematics<br>Nairobi, Kenya</div>
+            <div class="m-fact">“Currently learning piano.”</div>
+            <div class="m-chips"><span>Python</span><span>Chicken sandwich</span></div>
+          </div>
+        </article>
+
+        <article class="member">
+          <div class="m-initials" aria-hidden="true">SN</div>
+          <div class="m-body">
+            <div class="m-name">Sylvain Nshimiyumuremyi</div>
+            <div class="m-role">Secretary</div>
+            <div class="m-meta">Physics<br>Rwanda</div>
+            <div class="m-fact">“Longest last name: Nshimiyumuremyi.”</div>
+            <div class="m-chips"><span>Python</span><span>Chocolate</span></div>
+          </div>
+        </article>
+
+        <article class="member">
+          <img class="m-photo" loading="lazy" decoding="async" width="640" height="640" src="team/michael.jpg" alt="Michael Boateng">
+          <div class="m-body">
+            <div class="m-name">Michael Boateng</div>
+            <div class="m-role">Treasurer</div>
+            <div class="m-meta">Computer Science<br>Ghana</div>
+            <div class="m-fact">“I had a pet tortoise.”</div>
+            <div class="m-chips"><span>Iced vanilla latte</span></div>
+                      </div>
+        </article>
+
+        <article class="member">
+          <img class="m-photo" loading="lazy" decoding="async" width="640" height="640" src="team/rachel.jpg" alt="Rachel Hahm">
+          <div class="m-body">
+            <div class="m-name">Rachel Hahm</div>
+            <div class="m-role">Communications &amp; Alumni Outreach Chair</div>
+            <div class="m-meta">CS major, Film + Media Studies minor<br>Seattle, WA</div>
+            <div class="m-fact">“I love playing Fortnite.”</div>
+            <div class="m-chips"><span>Java</span><span>Cold brew</span></div>
+          </div>
+        </article>
+
+        <article class="member">
+          <img class="m-photo" loading="lazy" decoding="async" width="640" height="640" src="team/olabode.jpg" alt="Olabode Bada">
+          <div class="m-body">
+            <div class="m-name">Olabode Bada</div>
+            <div class="m-role">First-Year Representative</div>
+            <div class="m-meta">Physics<br>New Jersey</div>
+            <div class="m-fact">“I love philosophy.”</div>
+            <div class="m-chips"><span>Python</span><span>Green grapes</span></div>
+          </div>
+        </article>
+
+        <article class="member">
+          <img class="m-photo" loading="lazy" decoding="async" width="640" height="640" src="team/rayane.jpg" alt="Rayane Saliou">
+          <div class="m-body">
+            <div class="m-name">Rayane Saliou</div>
+            <div class="m-role">First-Year Representative</div>
+            <div class="m-meta">Computer Science<br>San Antonio, TX</div>
+            <div class="m-fact">“I love anime and watching sports.”</div>
+            <div class="m-chips"><span>Python</span><span>Chocolate</span></div>
+          </div>
+        </article>
+
+      </div>
+      <div class="team-cta">
+        <a href="#join" class="btn btn-maroon">Join the chapter</a>
+        <span class="m-meta">Want to help lead? We’re recruiting for spring.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="connect" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">CONNECT</div>
+        <h2>Find us online</h2>
+        <p>Slack is where everything happens. Follow along on Instagram and LinkedIn for events, wins and e-board updates.</p>
+      </div>
+      <div class="social">
+        <a href="#join"><div class="s-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#821019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg></div><div class="s-name">Slack</div><div class="s-handle">ColorStack at Colgate</div><div class="s-desc">Announcements, LeetCode, internships, resume reviews and wins. Every update lands here first.</div></a>
+        <a href="https://www.instagram.com/colorstack_colgate"><div class="s-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#821019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="#821019"/></svg></div><div class="s-name">Instagram</div><div class="s-handle">@colorstack_colgate</div><div class="s-desc">Event flyers, recaps and our Meet the E-Board series.</div></a>
+        <a href="https://www.linkedin.com/company/colorstackcolgate"><div class="s-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#821019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></div><div class="s-name">LinkedIn</div><div class="s-handle">ColorStack at Colgate</div><div class="s-desc">Chapter news for alumni, recruiters and partners. Follow and add us to your profile.</div></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="resources">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">RESOURCES</div>
+        <h2>Prep on your own time</h2>
+      </div>
+      <div class="grid grid-4">
+        <a href="#" class="card"><div class="resource-title">Recruiting timeline</div><p>When internship applications open and what to do each month.</p><div class="open">Open →</div></a>
+        <a href="#" class="card"><div class="resource-title">Chapter LeetCode list</div><p>The problems we work through together, grouped by pattern.</p><div class="open">Open →</div></a>
+        <a href="#" class="card"><div class="resource-title">Resume template</div><p>A one-page template members have used for internship applications.</p><div class="open">Open →</div></a>
+        <a href="https://neetcode.io/" class="card"><div class="resource-title">NeetCode roadmap</div><p>Video explanations for the most common interview patterns.</p><div class="open">Open →</div></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" class="join">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">JOIN</div>
+        <h2>Open to the whole Colgate community</h2>
+        <p style="color:#ead4d6">Anyone who upholds our mission is welcome, whatever your major or experience. Here’s how to get involved.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h3>Fill out the interest form</h3>
+          <p>Tell us a bit about you and the kinds of events that would make you feel like you belong.</p>
+          <a href="https://forms.gle/cZaY6khVXFp7rGzS7">Open the interest form →</a>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h3>Join our Slack</h3>
+          <p>Every announcement, meeting and opportunity is shared here, so this is all you need to stay in the loop.</p>
+          <a href="#">Join the Slack workspace →</a>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h3>Optional: join ColorStack national</h3>
+          <p>Recommended if you’re eligible. National membership adds a wider community, job board and events across the country.</p>
+          <a href="https://www.colorstack.org">Learn more on colorstack.org →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer>
-    <p>ColorStack @ Colgate University · Fall 2026</p>
-    <p>Founded by <span>Matthew Kofi Fiakpornu</span> · Class of 2029</p>
+    <div class="footer-row">
+      <div>ColorStack at Colgate University · Founded by Tobi Onabanjo · Co-founded by Matthew Fiakpornu</div>
+      <div class="footer-links">
+        <a href="#">[chapter email]</a>
+        <a href="#">Slack</a>
+        <a href="https://www.instagram.com/colorstack_colgate">Instagram</a>
+        <a href="https://www.linkedin.com/company/colorstackcolgate">LinkedIn</a>
+        <a href="https://github.com/matthewdev05/colorstack-colgate">GitHub</a>
+      </div>
+    </div>
+    <div class="disclaimer">A registered student organization. This is not an official Colgate University website.</div>
   </footer>
 
+
+  <script>
+  {
+    const root = document.documentElement;
+    root.classList.remove('no-js'); root.classList.add('js');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cards = [...document.querySelectorAll('.member')];
+    const facts = cards.map(c => c.querySelector('.m-fact'));
+    facts.forEach(f => { if (f) { f.dataset.text = f.textContent; f.setAttribute('aria-label', f.textContent); } });
+    let actx = null, soundOn = false;
+    const btn = document.getElementById('soundBtn');
+    const click = () => {
+      if (!soundOn || !actx) return;
+      const t = actx.currentTime, len = 0.03;
+      const buf = actx.createBuffer(1, Math.floor(actx.sampleRate * len), actx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 4);
+      const src = actx.createBufferSource(); src.buffer = buf;
+      const f = actx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1800 + Math.random() * 1400; f.Q.value = 1.2;
+      const g = actx.createGain(); g.gain.setValueAtTime(0.35, t);
+      src.connect(f).connect(g).connect(actx.destination); src.start(t);
+    };
+    if (btn) btn.addEventListener('click', async () => {
+      try {
+        if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+        if (actx.state === 'suspended') await actx.resume();
+        soundOn = !soundOn;
+      } catch (e) { soundOn = false; }
+      btn.setAttribute('aria-pressed', String(soundOn));
+      btn.querySelector('span').textContent = 'Typing sounds: ' + (soundOn ? 'on' : 'off');
+      if (soundOn && !reduce) {
+        const vis = [...document.querySelectorAll('.m-fact')].filter(f => { const r = f.getBoundingClientRect(); return f.dataset.text && r.top < innerHeight && r.bottom > 0; });
+        vis.slice(0, 4).forEach((f, i) => setTimeout(() => type(f), i * 900));
+      }
+    });
+    const type = (el) => {
+      const text = el.dataset.text; el.textContent = '';
+      const span = document.createElement('span'); span.setAttribute('aria-hidden', 'true');
+      const caret = document.createElement('span'); caret.className = 'caret';
+      el.append(span, caret);
+      let i = 0;
+      const step = () => { span.textContent = text.slice(0, ++i); if (text[i-1] !== ' ') click(); if (i < text.length) setTimeout(step, 28); else setTimeout(() => caret.remove(), 1400); };
+      step();
+    };
+    if (reduce || !('IntersectionObserver' in window)) { /* show everything as is */ }
+    else {
+      cards.forEach(c => c.classList.add('pre'));
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (!e.isIntersecting) return;
+          const c = e.target, i = cards.indexOf(c) % 4;
+          setTimeout(() => {
+            c.classList.remove('pre');
+            const f = c.querySelector('.m-fact'); if (f) setTimeout(() => type(f), 350);
+          }, i * 120);
+          io.unobserve(c);
+        });
+      }, { threshold: 0.25 });
+      cards.forEach(c => io.observe(c));
+    }
+  }
+  </script>
+
+  <script>
+  document.getElementById('play-summit')?.addEventListener('click', () => {
+    document.getElementById('summit-video').innerHTML =
+      '<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Dg-X8QvAejo/" data-instgrm-version="14" style="margin:0 auto;max-width:540px;width:100%"></blockquote>';
+    const sc = document.createElement('script'); sc.src = 'https://www.instagram.com/embed.js'; sc.async = true; document.body.appendChild(sc);
+  });
+  </script>
 </body>
 </html>
